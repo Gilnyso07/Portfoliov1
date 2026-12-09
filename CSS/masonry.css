@@ -99,7 +99,7 @@
   align-items: flex-start;
   justify-content: flex-end;
   gap: 4px;
-  padding: 0 32px 28px;
+  padding: 0 32px 50px;
   color: #000000;
   font-family: 'Montserrat', Montserrat, sans-serif;
   line-height: 1.05;
@@ -117,10 +117,10 @@
 }
 
 .gallery-item .overlay-text__title {
-  color: #d9d9d9;
-  font-size: clamp(1.25rem, 2.5vw, 2.4rem);
-  font-weight: 700;
-  max-width: 12ch;
+  color: #4e4e4e;
+  font-size: clamp(1.25rem, 2vw, 2.4rem);
+  font-weight: 200;
+  max-width: 20ch;
 }
 
 .gallery-item:not(.no-hover):hover img {
