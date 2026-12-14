@@ -9,8 +9,8 @@ const headingPaths = [
 let scrollFrame = null;
 
 function updateHeading() {
-  const progress = Math.min(window.scrollY / 400, 1);
-  const curve = reducedMotion.matches ? 0 : progress * (2 - progress) * 75;
+  const progress = Math.min(window.scrollY / 250, 1);
+  const curve = reducedMotion.matches ? 0 : 25 + progress * (2 - progress) * 50;
   headingPaths.forEach(([path, baseline]) => {
     path.setAttribute('d', `M 20 ${baseline + curve} Q 500 ${baseline - curve} 980 ${baseline + curve}`);
   });
@@ -34,7 +34,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.15, rootMargin: '0px 0px -20% 0px' });
 
   document.documentElement.classList.add('motion-ready');
   sections.forEach((section) => observer.observe(section));
