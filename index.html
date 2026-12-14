@@ -110,7 +110,7 @@
         { file: 'image3.png', overlay: 'TIG text', project: '', categories: [''] },
         { file: 'image4.png', overlay: { en: 'Hand-drawn illustrations', nl: 'Handgetekende illustraties' }, project: 'PDFs/Illustrations.pdf', categories: ['graphic'] },
         { file: 'image5.png', overlay: { en: 'Bringing life to Curacao\'s history through VR', nl: 'Curacao\'s geschiedenis tot leven brengen met VR' }, project: 'PDFs/NationalArchive.pdf', categories: ['xr'] },
-        { file: 'image6.png', overlay: { en: 'Type 2 diabetes lifestyle change for low literacy', nl: 'Diabetes type 2 lefstijlverandering voor laaggeletterde' }, project: 'PDFs/Thesis.pdf', categories: ['research', 'uxui'] },
+        { file: 'image6.png', overlay: { en: 'Type 2 diabetes lifestyle change for low literacy', nl: 'Diabetes type 2 lefstijlverandering voor laaggeletterde' }, page: 'bsc-thesis.html', categories: ['research', 'uxui'] },
         { file: 'image7.png', overlay: 'ESA text', project: '', categories: [''] },
         { file: 'image8.png', overlay: { en: 'Strengthening lab identity through printed and social media', nl: 'Lab identiteit versterken via print en social media' }, project: 'PDFs/InteractionLabPortfolio.pdf', categories: ['graphic'] },
         { file: 'image9.png', overlay: { en: 'Making documentation discoverability effortless', nl: 'Documentatie moeiteloos vindbaar maken' }, project: 'PDFs/DocuWiki.pdf', categories: ['uxui'] },
@@ -154,10 +154,11 @@
 
       workItems.forEach((item, index) => {
         const link = document.createElement('a');
-        link.href = `${folder}/${item.file}`;
+        link.href = item.page || `${folder}/${item.file}`;
         link.className = [3, 7, 10, 15].includes(index + 1) ? 'gallery-item no-hover' : 'gallery-item';
         link.dataset.tags = item.categories.join(',');
-        link.dataset.project = item.project;
+        link.dataset.project = item.project || '';
+        if (item.page) link.dataset.page = item.page;
 
         const img = document.createElement('img');
         img.src = `${folder}/${item.file}`;
@@ -371,6 +372,7 @@
 
     galleryItems.forEach((item) => {
       item.addEventListener('click', (event) => {
+        if (item.dataset.page) return;
         event.preventDefault();
         const link = item.dataset.project;
         if (link) {
