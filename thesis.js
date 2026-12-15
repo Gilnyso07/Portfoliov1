@@ -39,3 +39,37 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   document.documentElement.classList.add('motion-ready');
   sections.forEach((section) => observer.observe(section));
 }
+
+// Rotating titles + text slide-out
+(() => {
+  const textSections = document.querySelectorAll('.thesis-text');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function measureLabels() {
+    textSections.forEach((section) => {
+      const text = section.querySelector('h2 span');
+      const body = section.querySelector('.thesis-text__body');
+      if (text) section.style.setProperty('--label-w', `${text.offsetWidth}px`);
+      if (body) section.style.setProperty('--body-h', `${body.offsetHeight}px`);
+      section.style.setProperty('--sec-w', `${section.offsetWidth}px`);
+    });
+  }
+
+  measureLabels();
+  document.fonts?.ready.then(measureLabels);
+  window.addEventListener('resize', measureLabels);
+
+  if ('IntersectionObserver' in window && !reduce) {
+    const textObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const section = entry.target;
+        textObserver.unobserve(section);
+        section.classList.add('is-shown');                                  // vertical title slides/fades in
+        setTimeout(() => section.classList.add('is-open'), 250);            // text slides out from it
+      });
+    }, { threshold: 0.3, rootMargin: '0px 0px -10% 0px' });
+
+    textSections.forEach((section) => textObserver.observe(section));
+  }
+})();
