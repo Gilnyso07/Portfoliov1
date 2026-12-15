@@ -30,7 +30,7 @@
   justify-content: center;
   height: clamp(340px, 30vw, 430px);
   border-radius: 12px;
-  background: #ffca35;
+  background: var(--project-accent, #ffca35);
 }
 
 .thesis-heading {
@@ -99,7 +99,7 @@
   justify-content: center;
   width: 30px;
   margin: 0;
-  background: #ffca35;
+  background: var(--project-accent, #ffca35);
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
@@ -178,7 +178,7 @@
   align-items: center;
   margin-right: 8px;
   border-radius: 50%;
-  background: #ffca35;
+  background: var(--project-accent, #ffca35);
 }
 
 .thesis-arrows {
@@ -197,7 +197,7 @@
   left: 0;
   width: 25px;
   border-radius: 999px;
-  background: #ffca35;
+  background: var(--project-accent, #ffca35);
   text-align: center;
   line-height: 1;
 }

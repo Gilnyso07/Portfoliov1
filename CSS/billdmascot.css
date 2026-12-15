@@ -1,0 +1,51 @@
+/* Billd mascot page: project.css is the base, only the colour changes here */
+.billd {
+  --project-accent: #9fe3a9;
+}
+
+/* images are small: keep natural size instead of stretching */
+.billd .thesis-figure img {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* monsters side by side, feet aligned (big one left, small one right) */
+.billd .thesis-figure--monsters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+
+.billd .thesis-figure--monsters img {
+  margin: 0;
+  border-radius: 0;
+}
+
+.billd .thesis-figure--monsters img:first-child {
+  width: 62%;
+}
+
+.billd .thesis-figure--monsters img:last-child {
+  width: 30%;
+}
+
+/* phone and other images: no rounded corners */
+.billd .thesis-figure img {
+  border-radius: 0;
+}
+
+/* hero bird: centred on the edge between the coloured hero and the white page */
+.billd .thesis-hero__image {
+  width: clamp(150px, 25vw, 380px);
+  bottom: 0;
+  transform: translateY(40%);
+}
+
+@media (max-width: 650px) {
+  .billd .thesis-hero__image {
+    width: 110px;
+    bottom: 0;
+  }
+}
