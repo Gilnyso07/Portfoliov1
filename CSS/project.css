@@ -2,10 +2,6 @@
   min-height: 64px;
 }
 
-.thesis-header nav a {
-  font-size: 16px;
-}
-
 .thesis {
   max-width: none;
   padding: 0;
@@ -84,7 +80,7 @@
   grid-template-columns: 30px 1fr;
   column-gap: 16px;
   padding-top: 16px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
 }
 
@@ -109,7 +105,7 @@
 }
 
 .thesis-text__lead {
-  font-size: 20px;
+  font-size: 200px;
   font-weight: 700;
   line-height: 1.25;
   margin-bottom: 14px;
@@ -137,7 +133,7 @@
 
 .thesis-figure figcaption {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: 14px;
   font-style: italic;
 }
 
@@ -152,10 +148,6 @@
 
 .thesis-figure--photos img + img {
   margin-top: 8px;
-}
-
-.thesis-figure--prototype figcaption {
-  color: #467da3;
 }
 
 .thesis-numbered {
@@ -297,6 +289,62 @@
   margin: 0;
 }
 
+/* ===== Text blocks: italic label, highlighted headline, body ===== */
+.thesis-block {
+  padding-top: 16px;
+}
+
+.thesis-block__eyebrow {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.thesis-block__headline {
+  margin: 0 0 22px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* highlight is on the inline span so every wrapped line gets its own band */
+.thesis-block__headline span {
+  background: var(--project-accent, #ffca35);
+  padding: 0.05em 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.thesis-block__body {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.thesis-block__body p + p,
+.thesis-block__body ol + p {
+  margin-top: 12px;
+}
+
+.thesis-block__body strong {
+  font-weight: 700;
+}
+
+.thesis-block .thesis-numbered {
+  margin: 0;
+}
+
+.thesis-block .thesis-numbered li {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.thesis-block .thesis-numbered li::before {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
 @media (max-width: 650px) {
   .thesis-header {
     min-height: 60px;
@@ -383,4 +431,25 @@
     translate: 0 0;
     transition: none;
   }
+}
+
+/* ===== Elastic highlight (drawn by project.js) ===== */
+.thesis-block__headline.has-fx {
+  position: relative;
+  isolation: isolate;
+}
+
+.thesis-block__headline.has-fx span {
+  background: none; /* the SVG shape replaces the CSS background */
+}
+
+.thesis-fx {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: -1;
 }
