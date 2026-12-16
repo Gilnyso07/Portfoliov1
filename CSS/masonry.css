@@ -84,7 +84,7 @@
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: 1;
-  border-radius: 22px;
+  border-radius: 30px;
 }
 
 .gallery-item:not(.no-hover):hover::before {  

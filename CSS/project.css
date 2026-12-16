@@ -61,16 +61,16 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 8px 3%;
-  font-size: 12px;
+  font-size: 16px;
   font-style: italic;
 }
 
 .thesis-content {
-  width: min(920px, calc(100% - 3rem));
+  width: min(1160px, calc(100% - 3rem));
   margin: 145px auto 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 12%;
+  column-gap: 8%;
   row-gap: 110px;
   align-items: start;
 }
@@ -138,7 +138,7 @@
 }
 
 .thesis-figure--brainstorm img {
-  max-width: 290px;
+  max-width: 420px;
 }
 
 .thesis-figure--photos img,
@@ -345,6 +345,33 @@
   font-size: 12px;
 }
 
+/* ===== Stacked layout: everything under each other (tablet + phone) ===== */
+@media (max-width: 900px) {
+  .thesis-content {
+    margin-top: 80px;
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+
+  /* reading order: problem, brainstorm, approach, concepts, then the rest */
+  .thesis-content > :nth-child(n+3) {
+    order: 1;
+  }
+
+  .thesis-content > :nth-child(4) {
+    order: 0;
+  }
+
+  .thesis-figure {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .thesis-figure--brainstorm img {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 650px) {
   .thesis-header {
     min-height: 60px;
@@ -389,16 +416,10 @@
 
   .thesis-content {
     margin-top: 45px;
-    grid-template-columns: 1fr;
-    row-gap: 28px;
   }
 
-  .thesis-approach {
-    grid-row: 3;
-  }
-
-  .thesis-result {
-    grid-row: 7;
+  .thesis-figure {
+    max-width: 78%;
   }
 
   .thesis-back {
