@@ -1,8 +1,8 @@
-.thesis-header {
+.project-header {
   min-height: 64px;
 }
 
-.thesis {
+.project {
   max-width: none;
   padding: 0;
   overflow: clip;
@@ -20,7 +20,7 @@
   border: 0;
 }
 
-.thesis-hero {
+.project-hero {
   position: relative;
   display: flex;
   justify-content: center;
@@ -29,7 +29,7 @@
   background: var(--project-accent, #ffca35);
 }
 
-.thesis-heading {
+.project-heading {
   width: min(76%, 880px);
   height: auto;
   align-self: flex-start;
@@ -38,25 +38,25 @@
   text-anchor: middle;
 }
 
-.thesis-heading__intro {
+.project-heading__intro {
   font-size: 34px;
   font-weight: 400;
 }
 
-.thesis-heading__main {
+.project-heading__main {
   font-size: 54px;
   font-weight: 700;
 }
 
-.thesis-hero__image {
+.project-hero__image {
   position: absolute;
   z-index: 1;
-  width: min(45%, 570px);
+  width: var(--hero-image-width, min(45%, 650px));
   height: auto;
-  bottom: -82px;
+  bottom: var(--hero-image-bottom, -82px);
 }
 
-.thesis-meta {
+.project-meta {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -65,7 +65,7 @@
   font-style: italic;
 }
 
-.thesis-content {
+.project-content {
   width: min(1160px, calc(100% - 3rem));
   margin: 145px auto 0;
   display: grid;
@@ -75,7 +75,7 @@
   align-items: start;
 }
 
-.thesis-text {
+.project-text {
   display: grid;
   grid-template-columns: 30px 1fr;
   column-gap: 16px;
@@ -85,11 +85,11 @@
 }
 
 /* the label cell stretches to the text height, so the highlight does too */
-.thesis-text__label {
+.project-text__label {
   display: flex;
 }
 
-.thesis-text h2 {
+.project-text h2 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -104,65 +104,71 @@
   transform: rotate(180deg);
 }
 
-.thesis-text__lead {
+.project-text__lead {
   font-size: 200px;
   font-weight: 700;
   line-height: 1.25;
   margin-bottom: 14px;
 }
 
-.thesis-text__body p {
+.project-text__body p {
   font-size: 14px;
   font-weight: 400;
 }
 
-.thesis-text__body p.thesis-text__lead {
+.project-text__body p.project-text__lead {
   font-size: 20px;
   font-weight: 700;
 }
 
-.thesis-text p + p {
+.project-text p + p {
   margin-top: 8px;
 }
 
-.thesis-figure img {
+.project-figure img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.thesis-figure figcaption {
+.project-figure figcaption {
   margin-top: 8px;
   font-size: 14px;
   font-style: italic;
 }
 
-.thesis-figure--brainstorm img {
+.project-figure--brainstorm img {
   max-width: 420px;
 }
 
-.thesis-figure--photos img,
-.thesis-figure--prototype img {
+.project-figure--photos img,
+.project-figure--prototype img {
   border-radius: 12px;
 }
 
-.thesis-figure--photos img + img {
+.project-figure--photos img + img {
   margin-top: 8px;
 }
 
-.thesis-numbered {
+.project-figure--natural img {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.project-numbered {
   list-style: none;
-  counter-reset: thesis-number;
+  counter-reset: project-number;
   margin: 8px 0;
 }
 
-.thesis-numbered li {
-  counter-increment: thesis-number;
+.project-numbered li {
+  counter-increment: project-number;
   margin: 5px 0;
 }
 
-.thesis-numbered li::before {
-  content: counter(thesis-number);
+.project-numbered li::before {
+  content: counter(project-number);
   display: inline-flex;
   width: 20px;
   height: 20px;
@@ -173,17 +179,17 @@
   background: var(--project-accent, #ffca35);
 }
 
-.thesis-arrows {
+.project-arrows {
   list-style: none;
   margin-top: 16px;
 }
 
-.thesis-arrows > li {
+.project-arrows > li {
   position: relative;
   padding-left: 35px;
 }
 
-.thesis-arrows > li::before {
+.project-arrows > li::before {
   content: "→";
   position: absolute;
   left: 0;
@@ -194,11 +200,11 @@
   line-height: 1;
 }
 
-.thesis-arrows ul {
+.project-arrows ul {
   padding-left: 2rem;
 }
 
-.thesis-back {
+.project-back {
   display: block;
   width: fit-content;
   margin: 110px auto 55px;
@@ -223,46 +229,46 @@
 }
 
 /* ===== Animation: title slides in from the left, then the text ===== */
-.motion-ready .thesis-text h2,
-.motion-ready .thesis-text__body {
+.motion-ready .project-text h2,
+.motion-ready .project-text__body {
   opacity: 0;
   translate: -40px 0;
   transition: opacity 500ms ease, translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.motion-ready .thesis-text.is-shown h2,
-.motion-ready .thesis-text.is-open .thesis-text__body {
+.motion-ready .project-text.is-shown h2,
+.motion-ready .project-text.is-open .project-text__body {
   opacity: 1;
   translate: 0 0;
 }
 
 /* ===== Variant: label on the right, text on the left ===== */
-.thesis-text--right {
+.project-text--right {
   grid-template-columns: 1fr 30px;
 }
 
-.thesis-text--right .thesis-text__label {
+.project-text--right .project-text__label {
   grid-column: 2;
   grid-row: 1;
 }
 
-.thesis-text--right .thesis-text__body {
+.project-text--right .project-text__body {
   grid-column: 1;
   grid-row: 1;
 }
 
-.motion-ready .thesis-text--right h2,
-.motion-ready .thesis-text--right .thesis-text__body {
+.motion-ready .project-text--right h2,
+.motion-ready .project-text--right .project-text__body {
   translate: 40px 0;
 }
 
-.motion-ready .thesis-text--right.is-shown h2,
-.motion-ready .thesis-text--right.is-open .thesis-text__body {
+.motion-ready .project-text--right.is-shown h2,
+.motion-ready .project-text--right.is-open .project-text__body {
   translate: 0 0;
 }
 
 /* numbered lists as in the design */
-.thesis-numbered li {
+.project-numbered li {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -270,7 +276,7 @@
   font-size: 14px;
 }
 
-.thesis-numbered li::before {
+.project-numbered li::before {
   flex: none;
   width: 26px;
   height: 26px;
@@ -279,67 +285,68 @@
 }
 
 /* "Mijn rol": single line, vertically centered */
-.thesis-role .thesis-text__body {
+.project-role .project-text__body {
   display: flex;
   align-items: center;
   min-height: 6rem;
 }
 
-.thesis-role .thesis-text__lead {
+.project-role .project-text__lead {
   margin: 0;
 }
 
 /* ===== Text blocks: italic label, highlighted headline, body ===== */
-.thesis-block {
+.project-block {
   padding-top: 16px;
 }
 
-.thesis-block__eyebrow {
+.project-block__eyebrow {
   margin: 0 0 10px;
   font-size: 16px;
   font-style: italic;
   font-weight: 400;
 }
 
-.thesis-block__headline {
+.project-block__headline {
   margin: 0 0 22px;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
 }
 
+
 /* highlight is on the inline span so every wrapped line gets its own band */
-.thesis-block__headline span {
+.project-block__headline span {
   background: var(--project-accent, #ffca35);
   padding: 0.05em 0.2em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-.thesis-block__body {
+.project-block__body {
   font-size: 16px;
   line-height: 1.35;
 }
 
-.thesis-block__body p + p,
-.thesis-block__body ol + p {
+.project-block__body p + p,
+.project-block__body ol + p {
   margin-top: 12px;
 }
 
-.thesis-block__body strong {
+.project-block__body strong {
   font-weight: 700;
 }
 
-.thesis-block .thesis-numbered {
+.project-block .project-numbered {
   margin: 0;
 }
 
-.thesis-block .thesis-numbered li {
+.project-block .project-numbered li {
   margin: 8px 0;
   font-size: 16px;
 }
 
-.thesis-block .thesis-numbered li::before {
+.project-block .project-numbered li::before {
   width: 22px;
   height: 22px;
   font-size: 12px;
@@ -347,42 +354,42 @@
 
 /* ===== Stacked layout: everything under each other (tablet + phone) ===== */
 @media (max-width: 900px) {
-  .thesis-content {
+  .project-content {
     margin-top: 80px;
     grid-template-columns: 1fr;
     row-gap: 36px;
   }
 
   /* reading order: problem, brainstorm, approach, concepts, then the rest */
-  .thesis-content > :nth-child(n+3) {
+  .project-content > :nth-child(n+3) {
     order: 1;
   }
 
-  .thesis-content > :nth-child(4) {
+  .project-content > :nth-child(4) {
     order: 0;
   }
 
-  .thesis-figure {
+  .project-figure {
     width: 100%;
     max-width: 460px;
   }
 
-  .thesis-figure--brainstorm img {
+  .project-figure--brainstorm img {
     max-width: 100%;
   }
 }
 
 @media (max-width: 650px) {
-  .thesis-header {
+  .project-header {
     min-height: 60px;
     padding: 1rem 4rem;
   }
 
-  .thesis-header nav {
+  .project-header nav {
     gap: 0.8rem;
   }
 
-  .thesis-header nav a {
+  .project-header nav a {
     font-size: 13px;
   }
 
@@ -390,39 +397,42 @@
     width: 44px;
   }
 
-  .thesis-hero {
+  .project-hero {
     height: 260px;
   }
 
-  .thesis-heading {
+  .project-heading {
     width: 96%;
     margin-top: 20px;
   }
 
-  .thesis-hero__image {
-    width: min(78%, 420px);
+  .project-hero__image {
+    position: absolute;
+    z-index: 1;
+    width: var(--hero-image-width, min(78%, 420px));
+    height: auto;
     bottom: -45px;
   }
 
-  .thesis-meta {
+  .project-meta {
     padding-top: 55px;
     font-size: 10px;
     gap: 2rem;
   }
 
-  .thesis-meta p:last-child {
+  .project-meta p:last-child {
     text-align: right;
   }
 
-  .thesis-content {
+  .project-content {
     margin-top: 45px;
   }
 
-  .thesis-figure {
+  .project-figure {
     max-width: 78%;
   }
 
-  .thesis-back {
+  .project-back {
     margin-top: 75px;
   }
 
@@ -446,25 +456,26 @@
     transition: none;
   }
 
-  .motion-ready .thesis-text h2,
-  .motion-ready .thesis-text__body {
+  .motion-ready .project-text h2,
+  .motion-ready .project-text__body {
     opacity: 1;
     translate: 0 0;
     transition: none;
   }
 }
 
+
 /* ===== Elastic highlight (drawn by project.js) ===== */
-.thesis-block__headline.has-fx {
+.project-block__headline.has-fx {
   position: relative;
   isolation: isolate;
 }
 
-.thesis-block__headline.has-fx span {
+.project-block__headline.has-fx span {
   background: none; /* the SVG shape replaces the CSS background */
 }
 
-.thesis-fx {
+.project-fx {
   position: absolute;
   top: 0;
   left: 0;

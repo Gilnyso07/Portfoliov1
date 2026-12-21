@@ -9,14 +9,15 @@
   <link rel="stylesheet" href="CSS/global.css" />
   <link rel="stylesheet" href="CSS/navigation.css" />
   <link rel="stylesheet" href="CSS/project.css" />
-  <link rel="stylesheet" href="CSS/billdmascot.css" />
+  <!-- Colour: change the accent here, no extra CSS file needed -->
+  <style>.project { --project-accent: #9fe3a9; --hero-image-width: min(30%, 350px); --hero-image-bottom: -150px; }</style>
   <script src="project.js" defer></script>
 </head>
 <body>
   <a class="logo-text" href="index.html" aria-label="Noa Barneveld, home">
     <img src="Images/Header/LogoRedBlue.png" alt="" />
   </a>
-  <header class="thesis-header">
+  <header class="project-header">
     <nav aria-label="Hoofdnavigatie">
       <a href="index.html#work">werk</a>
       <a href="index.html#about">over mij</a>
@@ -24,62 +25,62 @@
     </nav>
   </header>
 
-  <main class="thesis billd">
-    <section class="thesis-hero" aria-labelledby="thesis-title">
-      <h1 id="thesis-title" class="visually-hidden">Hoe kunnen we een mascotte ontwerpen die een duurzame financiële startup vertegenwoordigt</h1>
-      <svg class="thesis-heading" viewBox="0 0 1000 300" role="presentation" aria-hidden="true">
+  <main class="project">
+    <section class="project-hero" aria-labelledby="project-title">
+      <h1 id="project-title" class="visually-hidden">Hoe kunnen we een mascotte ontwerpen die een duurzame financiële startup vertegenwoordigt</h1>
+      <svg class="project-heading" viewBox="0 0 1000 300" role="presentation" aria-hidden="true">
         <defs>
           <path id="heading-intro" d="M 20 62 Q 500 62 980 62" />
           <path id="heading-line-1" d="M 20 132 Q 500 132 980 132" />
           <path id="heading-line-2" d="M 20 192 Q 500 192 980 192" />
           <path id="heading-line-3" d="M 20 252 Q 500 252 980 252" />
         </defs>
-        <text class="thesis-heading__intro"><textPath href="#heading-intro" startOffset="50%">Hoe kunnen we</textPath></text>
-        <text class="thesis-heading__main"><textPath href="#heading-line-1" startOffset="50%">een mascotte ontwerpen die een</textPath></text>
-        <text class="thesis-heading__main"><textPath href="#heading-line-2" startOffset="50%">duurzame financiële startup</textPath></text>
-        <text class="thesis-heading__main"><textPath href="#heading-line-3" startOffset="50%">vertegenwoordigt</textPath></text>
+        <text class="project-heading__intro"><textPath href="#heading-intro" startOffset="50%">Hoe kunnen we</textPath></text>
+        <text class="project-heading__main"><textPath href="#heading-line-1" startOffset="50%">een mascotte ontwerpen die een</textPath></text>
+        <text class="project-heading__main"><textPath href="#heading-line-2" startOffset="50%">duurzame financiële startup</textPath></text>
+        <text class="project-heading__main"><textPath href="#heading-line-3" startOffset="50%">vertegenwoordigt</textPath></text>
       </svg>
-      <img class="thesis-hero__image" src="Images/Billd/mascotte.png" alt="Billdy, de blauwe vogel mascotte van Billd" />
+      <img class="project-hero__image" src="Images/Billd/mascotte.png" alt="Billdy, de blauwe vogel mascotte van Billd" />
     </section>
 
-    <div class="thesis-meta">
+    <div class="project-meta">
       <p>billd fintech start-up · 2025</p>
       <p>conceptontwikkeling · graphic design · illustratie</p>
     </div>
 
-    <div class="thesis-content">
-      <section class="thesis-text thesis-text--intro">
-        <div class="thesis-text__label"><h2><span>Het probleem</span></h2></div>
-        <div class="thesis-text__body">
-          <p class="thesis-text__lead">Billd mist een gezicht.</p>
+    <div class="project-content">
+      <section class="project-block reveal">
+        <p class="project-block__eyebrow">Het probleem</p>
+        <h2 class="project-block__headline"><span>Billd mist een gezicht.</span></h2>
+        <div class="project-block__body">
           <p>Binnen de ‘saaie’ industrie van finance wou Billd zich differentiëren d.m.v. een uniek en speels merkkarakter.</p>
         </div>
       </section>
-      <figure class="thesis-figure thesis-figure--brainstorm reveal">
+      <figure class="project-figure project-figure--natural reveal">
         <img src="Images/Billd/Group-2.png" alt="Billdy zwaait" />
       </figure>
 
-      <figure class="thesis-figure thesis-figure--concepts reveal">
+      <figure class="project-figure project-figure--natural reveal">
         <img src="Images/Billd/Group.png" alt="Billdy, de blauwe vogel mascotte" loading="lazy" />
       </figure>
-      <section class="thesis-text thesis-text--right thesis-approach">
-        <div class="thesis-text__label"><h2><span>De aanpak</span></h2></div>
-        <div class="thesis-text__body">
-          <p class="thesis-text__lead">Het bedrijf begrijpen en ontwerpen voor de markt</p>
-          <ol class="thesis-numbered">
-            <li>Brand personality ontwikkelt incl. archetypes</li>
-            <li>Brand story uitgewerkt</li>
-            <li>Kern concepten (blue tit vogel) als startpunt</li>
-            <li>Iteratieve brainstorm en concept ontwikkeling</li>
+      <section class="project-block reveal project-approach">
+        <p class="project-block__eyebrow">De aanpak</p>
+        <h2 class="project-block__headline"><span>Het bedrijf begrijpen en ontwerpen voor de markt</span></h2>
+        <div class="project-block__body">
+          <ol class="project-numbered">
+            <li><span>Brand personality ontwikkelt incl. archetypes</span></li>
+            <li><span>Brand story uitgewerkt</span></li>
+            <li><span>Kern concepten (blue tit vogel) als startpunt</span></li>
+            <li><span>Iteratieve brainstorm en concept ontwikkeling</span></li>
           </ol>
         </div>
       </section>
 
-      <section class="thesis-text">
-        <div class="thesis-text__label"><h2><span>Het resultaat</span></h2></div>
-        <div class="thesis-text__body">
-          <p class="thesis-text__lead">Billdy de mascotte</p>
-          <ul class="thesis-arrows">
+      <section class="project-block reveal project-result">
+        <p class="project-block__eyebrow">Het resultaat</p>
+        <h2 class="project-block__headline"><span>Billdy de mascotte</span></h2>
+        <div class="project-block__body">
+          <ul class="project-arrows">
             <li>Vogel uit bossen die gekapt worden voor papier.</li>
             <li>Schattig, minimalistisch, flexibel.</li>
             <li>Direct inzetbaar in de app en social media</li>
@@ -87,22 +88,20 @@
           </ul>
         </div>
       </section>
-      <figure class="thesis-figure thesis-figure--monsters reveal">
+      <figure class="project-figure project-figure--natural reveal">
         <img src="Images/Billd/Group-1.png" alt="De grijze tegenhanger van Billdy" loading="lazy" />
-        <img src="Images/Billd/Group-3.png" alt="De tegenhanger, boos met open mond" loading="lazy" />
+       <!-- <img src="Images/Billd/Group-3.png" alt="De tegenhanger, boos met open mond" loading="lazy" />-->
       </figure>
 
-      <figure class="thesis-figure thesis-figure--prototype reveal">
+      <figure class="project-figure project-figure--natural reveal">
         <img src="Images/Billd/Frame 427318290.png" alt="Billdy in de Billd app" loading="lazy" />
       </figure>
-      <section class="thesis-text thesis-text--right thesis-role">
-        <div class="thesis-text__label"><h2><span>Mijn rol</span></h2></div>
-        <div class="thesis-text__body">
-          <p class="thesis-text__lead">Mascotte ontwerp concept tot eindontwerp</p>
-        </div>
+      <section class="project-block reveal project-role">
+        <p class="project-block__eyebrow">Mijn rol</p>
+        <h2 class="project-block__headline"><span>Mascotte ontwerp concept tot eindontwerp</span></h2>
       </section>
     </div>
-    <a class="thesis-back" href="index.html#work">← terug naar werk</a>
+    <a class="project-back" href="index.html#work">← terug naar werk</a>
   </main>
 </body>
 </html>
