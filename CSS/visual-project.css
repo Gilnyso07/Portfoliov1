@@ -1,0 +1,56 @@
+/* Load AFTER project.css. Only the layout differences live here. */
+
+.visual-intro,
+.visual-text,
+.visual-wide {
+  margin: 0 auto 90px;
+}
+.project {
+  zoom: 0.9;   /* 90%; lower = smaller */
+}
+
+/* Vraag, doelgroep, deliverable, rol */
+.visual-intro {
+  width: min(1000px, calc(100% - 3rem));
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 8%;
+  align-items: start;
+}
+
+/* Centred column, text stays left aligned */
+.visual-text {
+  width: min(640px, calc(100% - 3rem));
+}
+
+/* Almost full width images */
+.visual-wide {
+  width: min(1400px, calc(100% - 3rem));
+}
+
+.visual-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Fade up instead of sliding in left/right */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .reveal:nth-child(n):not(.is-visible) {
+    transform: translateY(40px);
+  }
+}
+
+@media (max-width: 650px) {
+  .visual-intro {
+    grid-template-columns: 1fr;
+    margin-top: 60px;
+  }
+
+  .visual-intro,
+  .visual-text,
+  .visual-wide {
+    margin-bottom: 56px;
+  }
+}
