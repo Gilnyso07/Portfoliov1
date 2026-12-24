@@ -35,6 +35,34 @@
   height: auto;
 }
 
+/* Info list: question, target audience, deliverable, role */
+/* Small screens: label above text, everything aligned left */
+.info-list dt {
+  font-weight: 700;
+}
+
+.info-list dd {
+  margin: 0 0 14px;
+}
+
+/* Wider screens: labels stick out to the left */
+@media (min-width: 1000px) {
+  .info-list {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 8px 28px;
+    margin-left: calc(-9rem - 44px);   /* label width + column gap */
+  }
+
+  .info-list dt {
+    text-align: right;
+  }
+
+  .info-list dd {
+    margin: 0;
+  }
+}
+
 /* Fade up instead of sliding in left/right */
 @media (prefers-reduced-motion: no-preference) {
   .motion-ready .reveal:nth-child(n):not(.is-visible) {
